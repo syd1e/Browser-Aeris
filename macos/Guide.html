@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AERIS · Установка на Mac</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#141e38;background:radial-gradient(ellipse at 70% 8%,#ddd9ff,transparent 58%),linear-gradient(130deg,#fafbff,#e1f3ff);font:16px/1.48 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+main{width:min(660px,92vw);margin:7vh auto;background:#ffffffab;border:1px solid white;padding:clamp(22px,6vw,54px);box-shadow:0 20px 70px #28366014;border-radius:32px}
+header{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:3px;font-size:15px}img{width:45px}small{margin-left:auto;font-size:12px;letter-spacing:.3px;font-weight:500;color:#3f4a66}
+h1{font-size:clamp(28px,5vw,41px);letter-spacing:-.043em;line-height:1.04;font-weight:680;margin:36px 0 16px}
+ol{list-style:none;padding:0;counter-reset:step}li{display:flex;gap:14px;padding-block:15px;border-bottom:1px solid #2c386415;counter-increment:step}
+li:before{content:counter(step);border-radius:50%;background:#dfebff;color:#185bcc;flex:0 0 29px;height:29px;display:grid;place-items:center;font-size:14px;font-weight:600}
+p{color:#49536b;font-size:14px}a{color:#1555c8}code{overflow-wrap:anywhere}footer{margin-top:22px}
+</style>
+<main><header><img src="data:image/png;base64,LOGO_DATA" alt="">AERIS <small>macOS · 0.6.9</small></header>
+<h1>Установка на Mac</h1>
+<p>Автономная тестовая сборка для Apple Silicon и Intel. Движок Gecko 162.0 включён. Сохраните около 2 ГБ свободного места для установки.</p>
+<ol>
+<li><span>Откройте <b>Установить AERIS</b> в этой папке. Оставьте приложение целиком в распакованном каталоге.</span></li>
+<li><span>Закройте AERIS. Нажмите <b>Установить</b> или <b>Обновить</b>. Дождитесь сообщения о завершении. Установщик проверит контрольные суммы и подпись исходного движка.</span></li>
+<li><span>Нажмите <b>Открыть AERIS</b>. Для быстрого запуска перетащите приложение из <code>~/Applications</code> в Dock.</span></li>
+</ol>
+<footer>
+<p>При обновлении старое приложение сохраняется в <code>~/Library/Application Support/AERIS/Backups</code>. Если запуск не удался, нажмите «Показать журнал». Если остался старый значок в Dock, закрепите приложение заново.</p>
+<p><b>Перед установкой.</b> Пакет не подписан сертификатом Developer ID, не нотарифицирован Apple и не проверен на Mac. Если macOS блокирует запуск, не отключайте системную защиту. <a href="https://support.apple.com/ru-ru/102445">О проверке приложений Apple</a>.</p>
+<p>Автообновление движка отключено. До проверки сборки не используйте её для важных аккаунтов. Профиль хранится в <code>~/Library/Application Support/AERIS/Profile</code>. Удаление приложения не удаляет этот каталог.</p>
+<p>Исходный движок — <a href="https://archive.mozilla.org/pub/firefox/releases/162.0/mac/ru/">Mozilla Firefox 162.0</a>. Лицензии компонентов доступны в браузере на <code>about:license</code>.</p>
+</footer></main></html>

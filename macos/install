@@ -1,0 +1,147 @@
+#!/bin/bash
+# AERIS · Local macOS installer
+set -euo pipefail
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+umask 077
+resources="$(cd "$(dirname "$0")/../Resources" && pwd -P)"
+applications="$HOME/Applications"
+target="$applications/AERIS.app"
+stage=""
+disk=""
+phase="Подготовка"
+support="$HOME/Library/Application Support/AERIS"
+profile="$support/Profile"
+backup=""
+previous=no
+mkdir -p "$HOME/Library/Logs"
+log=$(mktemp "$HOME/Library/Logs/AERIS-install.XXXXXXXX")
+exec >>"$log" 2>&1
+sw_vers
+uname -m
+step(){
+  phase="$1"
+  echo "$phase"
+}
+running(){
+  ps -ax -o command= | awk -v prefix="$target/Contents/" 'index($0,prefix)==1 {found=1} END {exit !found}'
+}
+notice(){
+  osascript - "$resources/AERIS.icns" "$1" "$2" "$3" <<'OSA'
+on run argv
+    set art to (POSIX file (item 1 of argv)) as alias
+    set heading to item 2 of argv
+    set details to item 3 of argv
+    set primary to item 4 of argv
+    try
+        display dialog details with title heading with icon art buttons {"Закрыть", primary} default button primary cancel button "Закрыть"
+        return "ok"
+    on error number -128
+        return "cancel"
+    end try
+end run
+OSA
+}
+cleanup(){
+  local status=$?
+  trap - EXIT
+  set +e
+  if [[ -n "$backup" && -d "$backup/AERIS.app" && ! -e "$target" && ! -L "$target" ]]; then
+    mv "$backup/AERIS.app" "$target"
+  fi
+  if [[ -n "$disk" ]]; then
+    hdiutil detach "$disk" -quiet || stage=""
+  fi
+  if [[ -n "$stage" && "$stage" == "$applications"/.aeris-build.* && -d "$stage" ]]; then
+    rm -rf -- "$stage"
+  fi
+  if [[ $status != 0 ]]; then
+    echo "Ошибка $status · $phase"
+    choice=$(notice "AERIS · Ошибка" "Этап «$phase». Профиль сохранён. Журнал находится в $log" "Показать журнал")
+    if [[ "$choice" == ok ]]; then open -R "$log"; fi
+  fi
+  exit "$status"
+}
+trap cleanup EXIT
+action="Установить"
+message="Приложение появится в ~/Applications."
+if [[ -e "$target" || -L "$target" ]]; then
+  step "Проверка предыдущей версии"
+  [[ -d "$target" && ! -L "$target" ]]
+  identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$target/Contents/Info.plist")
+  case "$identifier" in
+    local.aeris.desktop) [[ -d "$target/Contents/Helpers/AERIS.app" ]] ;;
+    local.aeris.browser) [[ -x "$target/Contents/MacOS/firefox" ]] ;;
+    *) step "В ~/Applications уже есть другое приложение AERIS"; exit 1 ;;
+  esac
+  previous=yes
+  action="Обновить"
+  message="Закройте AERIS. Старая версия останется в ~/Library/Application Support/AERIS/Backups. Профиль сохранится."
+fi
+choice=$(notice "AERIS   /   0.6.9" "$message
+
+Интернет и пароль администратора для установки не требуются. Это тестовая версия без нотариального заверения Apple. Автообновление движка отключено." "$action")
+[[ "$choice" == ok ]] || exit 0
+mkdir -p "$applications"
+stage=$(mktemp -d "$applications/.aeris-build.XXXXXXXX")
+app="$stage/AERIS.app"
+step "Проверка комплекта"
+(cd "$resources" && shasum -a 256 -c SHA256SUMS)
+step "Подключение установочного образа"
+mkdir "$stage/volume"
+hdiutil attach "$resources/Engine.dmg" -nobrowse -readonly -quiet -mountpoint "$stage/volume"
+disk="$stage/volume"
+original="$disk/Firefox.app"
+step "Проверка подписи оригинального движка"
+codesign --verify --deep --strict "$original"
+step "Создание приложения"
+ditto "$original" "$app"
+chmod -R u+w "$app"
+hdiutil detach "$disk" -quiet
+disk=""
+step "Подготовка интерфейса"
+info="$app/Contents/Info.plist"
+res="$app/Contents/Resources"
+cp "$resources/Engine.plist" "$info"
+mkdir -p "$profile"
+if [[ ! -e "$profile/user.js" && ! -L "$profile/user.js" ]]; then
+  cp "$resources/prefs.js" "$profile/user.js"
+fi
+for key in XRE_PROFILE_PATH XRE_PROFILE_LOCAL_PATH; do
+  plutil -insert "LSEnvironment.$key" -string "$profile" "$info"
+done
+plutil -lint "$info"
+for icon in Aeris firefox; do
+  cp "$resources/AERIS.icns" "$res/$icon.icns"
+done
+printf '%s\n' 'CFBundleName = "AERIS";' 'CFBundleDisplayName = "AERIS";' > "$res/ru.lproj/InfoPlist.strings"
+cp "$resources/Interface.ja" "$res/browser/omni.ja"
+mkdir -p "$res/distribution"
+cp "$resources/policies.json" "$res/distribution/policies.json"
+step "Локальная подпись и проверка"
+mv "$app/Contents/embedded.provisionprofile" "$stage/original.provisionprofile"
+codesign --force --sign - --options runtime --entitlements "$resources/Runtime.plist" "$app"
+codesign --verify --deep --strict "$app"
+step "Закройте AERIS перед обновлением"
+if running; then exit 1; fi
+step "Сохранение в Программах"
+if [[ "$previous" == yes ]]; then
+  mkdir -p "$support/Backups"
+  backup=$(mktemp -d "$support/Backups/build.XXXXXXXX")
+  echo "Копия: $backup"
+  mv "$target" "$backup/AERIS.app"
+fi
+[[ ! -e "$target" && ! -L "$target" ]]
+mv "$app" "$target"
+choice=$(notice "AERIS установлен" "Приложение находится в ~/Applications. Если в Dock остался старый значок, удалите его из Dock и закрепите новую версию." "Открыть AERIS")
+[[ "$choice" == ok ]] || exit 0
+step "Запуск AERIS"
+open "$target"
+step "Проверка запуска AERIS"
+for i in {1..15}; do
+  sleep 1
+  if running; then
+    sleep 3
+    if running; then echo "AERIS запущен"; exit 0; fi
+  fi
+done
+exit 1

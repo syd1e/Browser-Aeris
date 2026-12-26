@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#75ceff"/><stop offset=".35" stop-color="#267eef"/><stop offset="1" stop-color="#1248bb"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".2" y1="0" x2=".36" y2="1">
+      <stop stop-color="#b6edff"/><stop offset=".16" stop-color="#7cdaff"/><stop offset=".7" stop-color="#44adff"/><stop offset="1" stop-color="#2782f0"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#e0fbff"/><stop offset="1" stop-color="#216ed8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#back)" d="M3 11Q3 6 8 6h9q2 0 4 2l3 3h15q5 0 5 5v21q0 5-5 5H8q-5 0-5-5Z"/>
+  <path fill="#bddcff" d="M6 17q0-3 3-3h29q3 0 3 3v15H6Z"/>
+  <rect x="7" y="16" width="35" height="19" rx="3" fill="white"/>
+  <path fill="#1452ba" fill-opacity=".4" d="M4 23q0-4 5-4h32v18H5Z"/>
+  <path fill="url(#face)" stroke="url(#edge)" stroke-width="1.2" d="M5 24q.3-4 5-4l32-2q4 0 3.5 4l-2 15q-.5 4-5 4H8q-5 0-4.5-5Z"/>
+  <path fill="none" stroke="#fff" stroke-opacity=".65" d="M6 25q.3-3.5 4-3.5l31-2"/>
+</svg>

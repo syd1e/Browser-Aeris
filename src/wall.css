@@ -1,0 +1,7 @@
+:root{
+  --aeris-glass-wall:
+    radial-gradient(ellipse at 9% 0%,rgb(101 164 233 / calc(.39 * var(--glass-light,.57))),transparent 58%),
+    radial-gradient(ellipse at 94% 95%,rgb(142 111 226 / calc(.42 * var(--glass-light,.57))),transparent 56%),
+    linear-gradient(132deg,#252934,#181a21 60%,#222432);
+  --aeris-wave-wall:#202332 url("wall.svg") center/cover no-repeat;
+}

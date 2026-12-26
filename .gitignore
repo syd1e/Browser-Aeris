@@ -1,0 +1,10 @@
+build/
+profile/
+test-profile*/
+__pycache__/
+*.png
+build-test/
+*.exe
+*.zip
+mac-build/
+release/

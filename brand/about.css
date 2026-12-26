@@ -1,0 +1,11 @@
+#aboutDialogContainer{
+  background:linear-gradient(136deg,#202c52,#151c32 66%,#262153);
+  color:#fff;color-scheme:dark;
+}
+#leftBox{min-width:145px;min-height:180px;background-size:128px auto;background-position:center 25px;margin-inline-start:20px}
+#rightBox{margin-inline:24px;padding-top:62px;background-size:168px auto;fill:white;width:310px}
+#bottomBox{padding:14px 12px;background:#0002}
+#trademark{font-size:11px;text-align:center;opacity:.73;margin-block:8px}
+#communityDesc,#contributeDesc,#contributeDescReferrals,#aboutDialogHelpLink,#submit-feedback{display:none!important}
+#clientBox{padding-bottom:22px}
+#aeris-description{font-size:14px;margin:0 0 10px 0;color:#cbdbff}

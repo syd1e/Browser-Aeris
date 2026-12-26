@@ -1,0 +1,403 @@
+@import url("wall.css");
+/* Aeris browser chrome */
+#urlbar #aeris-search{
+  appearance:none;border:0;margin:0 2px;padding:0;align-self:center;flex:none;
+  width:26px;height:26px;border-radius:50%;cursor:text;
+  background:transparent url("chrome://browser/content/search.svg") center/17px 17px no-repeat;
+}
+#urlbar:is([pageproxystate="valid"],[searchmode]) #aeris-search,
+#urlbar:not([searchmode]) #aeris-search + .searchmode-switcher{display:none!important}
+#urlbar[searchmode] #aeris-search + .searchmode-switcher{--button-icon-content:url("chrome://browser/content/search.svg")}
+:root:not([privatebrowsingmode]){--tabpanel-background-color:#262628!important}
+:root[data-aeris-theme="sky"]:not([privatebrowsingmode]){--tabpanel-background-color:#657be7!important}
+:root[data-aeris-theme="dawn"]:not([privatebrowsingmode]){--tabpanel-background-color:#a66a82!important}
+:root:is([data-aeris-theme="night"],[data-aeris-theme="plain"]):not([privatebrowsingmode]){--tabpanel-background-color:#202332!important}
+@media (-moz-platform:windows) and (prefers-reduced-transparency:no-preference) and (forced-colors:none){
+  :root:is([data-glass="blur"],[data-glass="system"])[customtitlebar]:not([inFullscreen]){
+    background:transparent!important;
+    --toolbox-background-color:transparent!important;
+    --toolbox-background-image:none!important;
+  }
+  :root:is([data-glass="blur"],[data-glass="system"])[customtitlebar]:not([inFullscreen]) #navigator-toolbox{
+    background:linear-gradient(115deg,#16191ec9,#25262caa 64%,#15171dc2)!important;
+    box-shadow:inset 0 -1px #ffffff18!important;
+  }
+}
+:root[aeris-single]:not([customizing]) #TabsToolbar{display:none!important}
+#navigator-toolbox {
+  --toolbar-bgcolor:transparent !important;
+  --toolbarbutton-border-radius:16px !important;
+  --tab-border-radius:14px !important;
+  --tab-min-height:30px !important;
+  background:linear-gradient(112deg,light-dark(#dce2ed,#202532),light-dark(#c2cfea,#313950)) !important;
+  border:none !important;
+}
+:root:not([customizing]) #TabsToolbar{order:2 !important}
+#PersonalToolbar{order:3 !important}
+#nav-bar{padding:4px 8px!important;box-shadow:none!important;border:none!important;min-height:44px}
+/* Keep a continuous grip above the address field, even in narrow windows. */
+:root[customtitlebar]:not([inFullscreen],[customizing]) #nav-bar{padding-top:9px!important}
+:root[customtitlebar]:not([inFullscreen],[customizing]) :is(#nav-bar,#TabsToolbar,#nav-bar-customization-target,#TabsToolbar-customization-target,#urlbar-container,.titlebar-spacer,toolbarspring,#tabbrowser-arrowscrollbox,#tabbrowser-tabs){
+  -moz-window-dragging:drag!important
+}
+#navigator-toolbox :is(toolbarbutton,button,input,#urlbar,#searchbar,.tabbrowser-tab,tab-group-label,.tab-group-label-container,.titlebar-buttonbox-container,toolbaritem:not(#urlbar-container)){
+  -moz-window-dragging:no-drag!important
+}
+#urlbar-container{max-width:760px!important;margin-inline:auto!important}
+#urlbar:not([open]) #urlbar-background{
+  background:light-dark(#ffffffac,#151926bf)!important;
+  border:1px solid #ffffff36!important;
+  border-radius:20px!important;
+  box-shadow:0 1px 3px #16254a10!important;
+}
+#urlbar #urlbar-input{text-align:left!important}
+#urlbar[open] #urlbar-background{border-radius:16px!important}
+#TabsToolbar{padding-inline:6px!important}
+.tab-background{box-shadow:none!important;outline:none!important;margin-block:2px!important}
+.tab-background:is([selected],[multiselected]){background:light-dark(#ffffffbd,#ffffff29)!important}
+.tabbrowser-tab .tab-icon-image{width:16px!important;height:16px!important;object-fit:contain}
+.tabbrowser-tab[pending] .tab-icon-image{opacity:.85}
+.tabbrowser-tab[aeris-mark] .tab-icon-image{content:var(--aeris-mark);border-radius:3px}
+.tabbrowser-tab[aeris-mark="kwork.ru"] .tab-icon-image{background:white}
+:root[aeris-compact] #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([selected],[pinned],[soundplaying],[sharing],[muted],[pictureinpicture]){
+  min-width:38px!important;max-width:38px!important;
+}
+:root[aeris-compact] #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([selected],[pinned],[soundplaying],[sharing],[muted],[pictureinpicture]) :is(.tab-label-container,.tab-close-button){display:none!important}
+:root[aeris-compact] #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([selected],[pinned]) .tab-content{padding-inline:7px!important}
+#aeris-mode{appearance:none!important;background:light-dark(#374561,#495879);color:white;border-radius:20px;padding:0 14px;margin:4px;cursor:pointer;font-size:12px}
+#aeris-mode:hover{background:#4367a3}
+#aeris-mode .toolbarbutton-text{display:flex!important}
+#aeris-mode .toolbarbutton-icon{display:none!important}
+:root[customtitlebar="true"]:not([inFullscreen]) #navigator-toolbox #nav-bar > .titlebar-buttonbox-container {display:flex!important;align-self:stretch}
+:root[customtitlebar="true"]:not([inFullscreen]) #navigator-toolbox #TabsToolbar .titlebar-buttonbox-container {display:none!important}
+#TabsToolbar .titlebar-spacer{display:none!important}
+#nav-bar .titlebar-spacer{display:flex!important;min-width:20px}
+#navigator-toolbox #nav-bar{background:transparent!important}
+/* Toolbar surfaces follow the system theme. Keep native controls and hit areas. */
+#navigator-toolbox {
+  --aeris-glass:light-dark(#ffffff86,#ffffff12);
+  --aeris-edge:light-dark(#ffffffde,#ffffff18);
+  background:linear-gradient(112deg,light-dark(#f5eff7,#2d2936),light-dark(#dce5fc,#232838) 60%,light-dark(#e2edfa,#1a2535))!important;
+  box-shadow:inset 0 -1px #10193914!important;
+}
+#nav-bar :is(#back-button,#forward-button,#reload-button,#stop-button,#sidebar-button) > .toolbarbutton-icon{
+  background-color:var(--aeris-glass)!important;
+  box-shadow:inset 0 1px var(--aeris-edge),0 1px 3px #16224c0d;
+}
+#nav-bar #back-button > .toolbarbutton-icon{border-radius:18px 4px 4px 18px!important}
+#nav-bar #forward-button > .toolbarbutton-icon{border-radius:4px 18px 18px 4px!important}
+#nav-bar :is(#back-button,#forward-button,#reload-button,#stop-button,#sidebar-button):hover:not([disabled]) > .toolbarbutton-icon{background-color:light-dark(white,#ffffff30)!important}
+#urlbar-container{max-width:clamp(380px,46vw,810px)!important}
+#urlbar:not([open]) #urlbar-background{
+  background:light-dark(#ffffffc2,#080e1a85)!important;
+  box-shadow:inset 0 1px 2px #151b3510,0 1px 0 var(--aeris-edge)!important;
+  border-color:light-dark(#10204816,#ffffff19)!important;
+}
+#urlbar[focused] #urlbar-background{outline-color:#4597ff!important}
+.tab-background:is([selected],[multiselected]){
+  background:light-dark(#fff,#ffffff29)!important;
+  box-shadow:inset 0 1px var(--aeris-edge),0 1px 4px #151a351c!important;
+}
+#aeris-mode{font-weight:600;letter-spacing:.25px;background:linear-gradient(120deg,#5964cd,#236ee0);box-shadow:inset 0 1px #ffffff57,0 1px 4px #0f256621}
+#aeris-mode:hover{background:#327ff0}
+#TabsToolbar .tab-label{font-size:12px!important;font-weight:500!important}
+@media(max-width:850px){#urlbar-container{max-width:none!important}#nav-bar .titlebar-spacer{min-width:4px}}
+@media (-moz-platform: windows){
+  :root[customtitlebar="true"]:not([inFullscreen]) #navigator-toolbox #nav-bar{
+    padding-right:0!important;
+  }
+  :root[customtitlebar="true"]:not([inFullscreen]) #navigator-toolbox #nav-bar > .titlebar-buttonbox-container{
+    margin:-9px 0 0 4px!important;
+    padding:0!important;
+    align-self:flex-start!important;
+  }
+  #nav-bar .titlebar-buttonbox{margin:0!important;padding:0!important}
+  #nav-bar .titlebar-button{height:34px!important;min-height:34px!important}
+}
+#aeris-proxy-dialog{
+  color-scheme:light dark;
+  color:light-dark(#19203a,#f2f5ff);background:light-dark(#f5f7ff,#222739);
+  width:min(440px,86vw);max-height:85vh;overflow:auto;
+  border:1px solid #ffffff42;border-radius:22px;padding:24px;
+  box-shadow:0 12px 64px #0e133856;font:14px system-ui;
+}
+#aeris-proxy-dialog::backdrop{background:#12172973}
+#ap-form h2{margin:0;font:600 23px system-ui}
+#ap-form label{display:block;font-weight:600;margin:16px 0 7px}
+#ap-form p{line-height:1.42;font-size:13px;opacity:.85;margin:8px 0}
+#ap-form :is(input,textarea){display:block;font:14px system-ui;box-sizing:border-box;width:100%;border:1px solid #8593bd55;border-radius:12px;background:light-dark(white,#151b2a);color:inherit;padding:11px;resize:vertical;user-select:text}
+#ap-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+#ap-actions button{appearance:none;cursor:pointer;margin:0;font:500 14px system-ui;background:#8496cc27;color:inherit;border:none;border-radius:18px;padding:9px 16px}
+#ap-actions button:hover{filter:brightness(.9)}
+#ap-actions #ap-apply{background:#086bde;color:white}
+#ap-actions #ap-off{margin-right:auto}
+#ap-error,#ap-actions #ap-off{color:light-dark(#b7213b,#ffa7af)}
+#appMenu-referrals-button,#appMenu-referrals-separator,#appMenu-fxa-sign-in-promo,#PanelUI-fxa-menu-get-firefox-mobile,#PanelUI-fxa-menu-sign-in-promo{display:none!important}
+#aeris-mode{list-style-image:url("chrome://branding/content/about-logo.svg");gap:5px;padding-inline:10px}
+#aeris-mode .toolbarbutton-icon{display:flex!important;width:17px!important;height:17px!important;padding:0!important}
+#navigator-toolbox{background:light-dark(#eef0f6,#202127)!important;box-shadow:none!important}
+#nav-bar :is(#back-button,#forward-button,#reload-button,#stop-button,#sidebar-button) > .toolbarbutton-icon,#aeris-toggle .toolbarbutton-icon{box-shadow:none!important;background:transparent!important}
+#aeris-mode{background:var(--aeris-glass);color:inherit;box-shadow:none!important;font-weight:500;letter-spacing:0}
+#aeris-mode:hover{background:light-dark(white,#ffffff24)}
+@media(prefers-reduced-motion:no-preference){
+  #aeris-mode,#nav-bar .toolbarbutton-icon,.tab-background,#urlbar-background{transition:background-color .16s,box-shadow .18s,opacity .16s!important}
+  #nav-bar toolbarbutton:active > .toolbarbutton-icon{transform:scale(.93)}
+}
+/* Frosted graphite toolbar and full-width horizontal tabs */
+:root #navigator-toolbox{
+  color-scheme:dark;--toolbar-color:#f1f1f4!important;--toolbar-field-color:#eeeef1!important;
+  --toolbar-field-focus-color:#fff!important;--toolbar-field-focus-background-color:#29292f!important;
+  --toolbarbutton-icon-fill:currentColor!important;--toolbarbutton-hover-background:#ffffff18!important;
+  color:#eeeef1!important;background:linear-gradient(115deg,#222328e8,#28292dee 64%,#202126e8)!important;
+  --aeris-glass:#0b0b0d66;--aeris-edge:#ffffff12;--tab-min-height:30px!important;
+}
+#navigator-toolbox :is(#TabsToolbar,#nav-bar,#PersonalToolbar){color:#eeeef1!important}
+#navigator-toolbox #nav-bar #urlbar-container{max-width:clamp(340px,41vw,760px)!important}
+#navigator-toolbox #urlbar:not([open]) #urlbar-background{
+  background:#10101399!important;border:1px solid #ffffff19!important;box-shadow:0 1px 2px #0002,inset 0 1px 2px #0002!important
+}
+#navigator-toolbox #urlbar:not([open]){color:#fafafa!important}
+#urlbar-input::placeholder{color:#ccc!important;opacity:.85!important}
+#nav-bar :is(#back-button,#forward-button,#aeris-toggle) > .toolbarbutton-icon{background:#0d0e116b!important}
+#nav-bar #aeris-mode:hover{background:#ffffff24!important}
+#navigator-toolbox #TabsToolbar{padding-inline:1px!important;background:#ffffff0d!important;min-height:32px!important}
+#tabbrowser-tabs[orient="horizontal"]{--tab-max-width:calc(100vw / var(--aeris-columns,1))!important;--tab-inline-padding:10px!important;--tab-block-margin:1px!important;border:0!important;padding:0!important;margin:0!important}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab{padding-inline:1px!important;color:#eee!important}
+#tabbrowser-tabs[orient="horizontal"] .tab-background{margin-block:1px!important;border-radius:16px!important;background:linear-gradient(#ffffff30,#ffffff22)!important;box-shadow:none!important;opacity:0}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:hover .tab-background{opacity:.36}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:is([selected],[multiselected]) .tab-background{
+  opacity:1;box-shadow:inset 0 0 0 1px #ffffff26,inset 0 1px #ffffff12,0 1px 3px #0002!important
+}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-content{justify-content:center!important;position:relative}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-label-container{flex:0 1 auto!important;max-width:calc(100% - 48px)}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-close-button{position:absolute;inset-inline-end:5px}
+@media(prefers-reduced-motion:no-preference){
+  #tabbrowser-tabs .tab-close-button{transition:opacity .15s ease}
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]){
+    --aeris-tab-ease:cubic-bezier(.24,.56,.27,1);
+    --tab-width-transition:min-width 320ms var(--aeris-tab-ease),max-width 320ms var(--aeris-tab-ease),flex-grow 320ms var(--aeris-tab-ease);
+  }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned],[fadein]){flex-grow:0!important}
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[closing]{pointer-events:none}
+  #tabbrowser-tabs[orient="horizontal"] .tab-background{transition:opacity .17s ease-out,box-shadow .17s ease-out!important}
+}
+@media(prefers-reduced-transparency:reduce){
+  :root #navigator-toolbox{background:#25262b!important}
+}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"]{--tab-min-height:29px!important;--tab-block-margin:1px!important}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-content{display:flex!important;align-items:center!important;justify-content:center!important;padding-inline:15px!important}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-label-container{width:max-content!important;flex:0 1 max-content!important;min-width:0!important;max-width:calc(100% - 32px)!important}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"] .tab-close-button{margin-inline:0!important;inset-inline-end:4px!important}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not(:hover,:focus-within,[multiselected]) .tab-close-button{opacity:0}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-icon-stack{margin-inline-start:auto!important}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-label-container{margin-inline-end:auto!important}
+#navigator-toolbox #nav-bar #urlbar-input:placeholder-shown{text-align:left!important}
+#navigator-toolbox #nav-bar #urlbar:not([open]) #urlbar-background{outline:none!important}
+#navigator-toolbox #nav-bar #urlbar[focused]:not([open]) #urlbar-background{border-color:#ffffff42!important}
+#nav-bar #aeris-new-tab{list-style-image:url("chrome://browser/content/plus.svg");margin:0!important;padding:0!important}
+#nav-bar #aeris-new-tab .toolbarbutton-icon{width:32px!important;height:32px!important;padding:7px!important;background-color:#10111477!important;border-radius:16px 3px 3px 16px!important}
+#nav-bar #alltabs-button{list-style-image:url("chrome://browser/content/overview.svg")!important;margin:0 6px 0 0!important;padding:0!important}
+#nav-bar #alltabs-button .toolbarbutton-badge-stack{width:32px!important;height:32px!important;padding:7px!important;background-color:#10111477!important;border-radius:3px 16px 16px 3px!important}
+#nav-bar :is(#aeris-new-tab,#alltabs-button):hover > :is(.toolbarbutton-icon,.toolbarbutton-badge-stack){background-color:#ffffff20!important}
+#navigator-toolbox #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-label-container{max-width:max-content!important}
+#navigator-toolbox #TabsToolbar:not([orient="vertical"]){height:33px!important;max-height:33px!important}
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] :is(.tabbrowser-tab,.tab-stack,.tab-background){min-height:0!important;max-height:32px!important}
+#nav-bar #aeris-new-tab .toolbarbutton-text{display:none!important}
+:root:has(#aeris-new-tab):not([customizing],[sidebar-expand-on-hover]) #TabsToolbar :is(#tabs-newtab-button,#new-tab-button){display:none!important}
+#TabsToolbar :is(.toolbar-items,#TabsToolbar-customization-target,#tabbrowser-tabs[orient="horizontal"],#tabbrowser-arrowscrollbox){
+  min-height:0!important;height:33px!important;max-height:33px!important;margin-block:0!important;padding-block:0!important;
+}
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab{height:32px!important;margin-block:0!important}
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tab-background{height:30px!important}
+
+/* Opaque behind the native caption only. Keep Windows hit testing and Snap. */
+@media (-moz-platform:windows){
+  :root[data-glass][customtitlebar]:not([inFullscreen]) #navigator-toolbox #nav-bar{
+    background:linear-gradient(to left,#232429 148px,transparent 202px)!important;
+  }
+  #nav-bar .titlebar-button{
+    width:46px!important;min-width:46px!important;padding:0!important;
+    justify-content:center!important;align-items:center!important;content:normal!important;
+  }
+  #nav-bar .titlebar-button::before{
+    content:""!important;display:block!important;width:12px;height:12px;
+    background:currentColor;mask:var(--aeris-caption) center/contain no-repeat;
+  }
+  #nav-bar .titlebar-min{--aeris-caption:url("caption-min.svg")}
+  #nav-bar .titlebar-max{--aeris-caption:url("caption-max.svg")}
+  #nav-bar .titlebar-restore{--aeris-caption:url("caption-restore.svg")}
+  #nav-bar .titlebar-close{--aeris-caption:url("caption-close.svg")}
+}
+/* Address field and its independent, anchored results surface. */
+#urlbar:is([focused],[popover-open],[open]) > .urlbar-background{
+  inset:-1px 0!important;clip-path:none!important;outline:none!important;
+  border:1px solid #3c78ac!important;border-radius:22px!important;
+  background:#1c1c1efc!important;box-shadow:0 0 0 2px #30699dde,0 2px 6px #0002!important;
+}
+#urlbar[popover-open] > .urlbar-input-container{
+  border-color:transparent!important;outline:none!important;box-shadow:none!important;
+}
+#urlbar .urlbar-input-box{position:relative}
+#urlbar #urlbar-input{font-size:14px!important;font-weight:400!important}
+#urlbar #aeris-search-hint{
+  position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;
+  user-select:none;font:400 14px system-ui;color:#a6a6af;
+}
+#urlbar #aeris-search-hint[hidden],#urlbar:not([open]) #aeris-search-hint{display:none!important}
+#urlbar > .urlbarView:popover-open{
+  width:auto!important;margin:10px calc(-1 * min(6vw,78px)) 0!important;
+  box-sizing:border-box!important;overflow:hidden!important;padding:7px!important;
+  border-radius:19px!important;border:1px solid #ffffff38!important;
+  background:#19191cf7!important;color:#f6f6f8!important;
+  box-shadow:inset 0 1px #ffffff0b,0 9px 26px #0004,0 2px 5px #0002!important;
+  --urlbarview-background-color-selected:#1967b8;--urlbarview-text-color-selected:#fff;
+  --urlbarview-background-color-hover:#ffffff12;--urlbarview-text-color-hover:#fff;
+}
+#urlbar .urlbarView-background{display:none!important}
+#urlbar .urlbarView .urlbarView-results{
+  margin:0!important;width:100%!important;padding:0!important;border:none!important;
+}
+#urlbar .urlbarView-results[data-heading]::before{
+  display:block;content:attr(data-heading);color:#ababb4;font:600 12px/18px system-ui;
+  padding:4px 11px 7px;
+}
+#urlbar .urlbarView-row{
+  color:#eeeef1!important;border:0!important;border-radius:16px!important;
+  min-height:32px!important;padding-inline:5px!important;font-size:14px!important;
+}
+#urlbar .urlbarView-row[selected]{background:#1967b8!important;color:white!important}
+#urlbar .urlbarView-row:not([selected])[row-selectable]:hover{background:#ffffff12!important}
+#urlbar .urlbarView-results[data-heading] .urlbarView-row:first-child .urlbarView-favicon{
+  content:url("chrome://browser/content/search.svg")!important;
+}
+#urlbar .urlbarView-results[data-heading] .urlbarView-row:first-child :is(.urlbarView-action,.urlbarView-title-separator){display:none!important}
+#urlbar .urlbarView-row[selected] .urlbarView-title{font-weight:550}
+@media(min-width:1000px){
+  #navigator-toolbox #nav-bar #urlbar-container{max-width:min(48vw,780px)!important}
+}
+@media(max-width:850px){
+  #urlbar > .urlbarView:popover-open{margin-inline:0!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  #urlbar .urlbarView-row{transition:background-color .1s ease}
+}
+@media(prefers-reduced-transparency:reduce){
+  #urlbar > .urlbarView:popover-open{background:#19191c!important}
+}
+/* A divider belongs to the trailing edge, so it takes no layout space. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[fadein]:not([closing],[hidden]):has(~ .tabbrowser-tab:not([closing],[hidden])) .tab-content::after{
+  content:"";position:absolute;inset-inline-end:0;top:7px;bottom:7px;width:1px;
+  pointer-events:none;background:#fff3;border-radius:1px;
+}
+:root[aeris-compact] #tabbrowser-tabs[orient="horizontal"]{--tab-max-width:100vw!important}
+
+/* Match the composited backdrop while the new content process paints. */
+:root[aeris-preparing] .browserContainer[aeris-start] > .browserStack > browser{opacity:0!important}
+:root[aeris-home] #tabbrowser-tabpanels[pendingpaint]{background-image:none!important}
+:root[aeris-home] .browserContainer[aeris-start]{background:var(--aeris-glass-wall)!important}
+:root[aeris-home][data-aeris-theme="plain"] .browserContainer[aeris-start]{background:#202332!important}
+:root[aeris-home]:is([data-aeris-theme="sky"],[data-aeris-theme="night"],[data-aeris-theme="dawn"]) .browserContainer[aeris-start]::before{
+  content:"";position:absolute;inset:0;pointer-events:none;background:var(--aeris-wave-wall);
+}
+:root[data-aeris-theme="night"] .browserContainer[aeris-start]::before{filter:brightness(.46) saturate(1.2) hue-rotate(15deg)}
+:root[data-aeris-theme="dawn"] .browserContainer[aeris-start]::before{filter:hue-rotate(101deg)}
+@media (-moz-platform:windows) and (prefers-reduced-transparency:no-preference) and (forced-colors:none){
+  :root[aeris-home][data-aeris-theme="glass"]:is([data-glass="blur"],[data-glass="system"]):not([inFullscreen],[privatebrowsingmode],[window-modal-open]) #tabbrowser-tabpanels:not([splitview]) .browserContainer[aeris-start]:not(:has(browser[tabDialogShowing],.dialogOverlay:not([hidden]))){
+    opacity:var(--glass-opacity,.8);
+  }
+}
+/* Island floats over the content, clear of the home page editor. */
+:root{--island-floor:20px}
+:root[aeris-home]{--island-floor:64px}
+#aeris-island,#aeris-island-panel,#aeris-island-panel button{
+  appearance:none;box-sizing:border-box;margin:0;padding:0;border:0;color:#fafafa;
+  font:500 13px -apple-system,"Segoe UI Variable",system-ui,sans-serif;
+  background:transparent;text-align:start;-moz-window-dragging:no-drag;
+}
+#aeris-island,#aeris-island-panel button{cursor:pointer}
+#aeris-island[hidden],#aeris-island [hidden],
+:root:is([inDOMFullscreen],[inFullscreen],[customizing],[window-modal-open]) :is(#aeris-island,#aeris-island-panel),
+:root:has(browser[tabDialogShowing]) #aeris-island{display:none!important}
+#aeris-island,#aeris-island-panel{
+  position:fixed;inset:auto 20px var(--island-floor) auto;z-index:10;
+  border:1px solid #ffffff24;background:linear-gradient(155deg,#ffffff0d,transparent 58%),#0a0a0cee;
+  box-shadow:inset 0 1px #ffffff12,0 2px 6px #0002,0 12px 34px #0005;
+  transform-origin:bottom right;
+}
+#aeris-island{
+  display:flex;align-items:center;gap:11px;max-width:min(242px,calc(100vw - 40px));height:46px;
+  padding:6px 16px 6px 7px;border-radius:28px;letter-spacing:-.15px;
+}
+#aeris-island:has(.ai-cover[hidden]){padding-left:16px}
+#aeris-island:hover,#aeris-island[aria-expanded=true]{border-color:#ffffff50;background-color:#08080a}
+#aeris-island-panel{
+  bottom:calc(var(--island-floor) + 56px);width:min(336px,calc(100vw - 40px));
+  padding:16px 18px 18px;max-height:calc(100vh - var(--island-floor) - 154px);overflow:auto;
+  border-radius:28px;background:linear-gradient(145deg,#45465050,transparent 65%),#101014e8;
+}
+@media(prefers-reduced-transparency:no-preference){
+  #aeris-island,#aeris-island-panel{backdrop-filter:blur(24px) saturate(155%)}
+}
+@media(prefers-reduced-transparency:reduce){
+  #aeris-island,#aeris-island-panel{background:#121216}
+}
+.ai-label,#aeris-island-panel .ai-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ai-cover{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  background:radial-gradient(ellipse at 18% 0%,#ffc3cd,transparent 54%),linear-gradient(140deg,#fe7299,#ae57fa 54%,#5269fe);
+  box-shadow:inset 0 1px 2px #ffffff63;color:white}
+:is(#aeris-island,#aeris-island-panel) svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-wave{display:flex;align-items:center;height:18px;gap:2px;flex:none}
+.ai-wave i{width:2.5px;border-radius:3px;height:7px;background:#ff92c4}
+.ai-wave i:nth-child(2){height:13px;animation-delay:-.43s}
+.ai-wave i:nth-child(3){height:17px;animation-delay:-.22s}
+.ai-wave i:nth-child(4){height:12px;animation-delay:-.61s}
+.ai-wave i:last-child{animation-delay:-.31s}
+.ai-wave.ai-still i{height:4px}
+.ai-ring{background:radial-gradient(circle,#111218 56%,transparent 59%),conic-gradient(#67baff var(--progress),#ffffff30 0);width:22px;height:22px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ai-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.2px;color:#c4c4cb}
+#aeris-island-panel :is(.ai-x,.ai-play){width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#ffffff16}
+#aeris-island-panel .ai-x svg{width:14px}
+.ai-row{display:grid;grid-template-columns:46px minmax(0,1fr) 38px;gap:3px 12px;align-items:center;margin-top:14px}
+.ai-row .ai-cover{grid-row:1/3;border-radius:13px;width:46px;height:46px}
+#aeris-island-panel .ai-cover svg{width:24px;height:24px}
+#aeris-island-panel .ai-name{font-weight:600;font-size:14px}
+#aeris-island-panel .ai-play{grid-area:1/3/3/4;width:38px;height:38px;background:white;color:#111}
+#aeris-island-panel .ai-play svg{stroke-width:3}
+#aeris-island-panel .ai-mute{font-size:12px;color:#c1c1c9;justify-self:start}
+#aeris-island-panel .ai-file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;width:100%;margin-top:14px;padding-top:14px;border-top:1px solid #ffffff1a}
+.ai-amount{color:#86c4ff;font-variant-numeric:tabular-nums}
+.ai-track{grid-column:1/-1;height:5px;background:linear-gradient(to right,#64b6ff var(--progress),#ffffff20 0);border-radius:8px}
+#aeris-island-panel button:hover{opacity:.78}
+@media(prefers-reduced-motion:no-preference){
+ .ai-wave:not(.ai-still) i{animation-name:aeris-beat;animation-duration:.65s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+ #aeris-island,#aeris-island-panel:popover-open{animation:aeris-rise .3s cubic-bezier(.16,.85,.25,1.08)}
+ #aeris-island,#aeris-island-panel button{transition:transform .18s,opacity .18s,border-color .18s}
+ #aeris-island:hover{filter:brightness(1.09)}
+ #aeris-island-panel button:active{transform:scale(.96)}
+ @keyframes aeris-beat{to{transform:scaleY(.28)}}
+ @keyframes aeris-rise{from{opacity:0;transform:translateY(9px) scale(.86)}}
+}
+
+#aeris-island{cursor:grab;user-select:none;touch-action:none;-moz-window-dragging:no-drag!important}
+#aeris-island *{pointer-events:none}
+#aeris-island[dragging]{cursor:grabbing;transition:none;animation:none;box-shadow:0 12px 40px #0007;border-color:#ffffff70}
+.ai-cover{position:relative;overflow:hidden}
+.ai-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#aeris-island .ai-cover:has(img){border-radius:10px}
+.ai-info,#aeris-island-panel .ai-name{display:flex;flex-direction:column;min-width:0;gap:2px}
+.ai-artist{font-weight:400;font-size:12px;color:#bebec7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-artist:empty{display:none}
+.ai-info .ai-artist{font-size:11px;line-height:13px}
+.ai-info .ai-label{line-height:16px}
+.ai-row{grid-template-columns:52px minmax(0,1fr) 32px;gap:12px}
+.ai-row .ai-cover{grid-row:auto;width:52px;height:52px}
+#aeris-island-panel .ai-mute{width:32px;height:32px;display:grid;place-items:center}
+.ai-controls{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:20px}
+#aeris-island-panel .ai-controls button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+#aeris-island-panel .ai-controls button:disabled{opacity:.27;cursor:default}
+#aeris-island-panel .ai-controls button:not(.ai-play,:disabled):hover{background:#ffffff18}
+#aeris-island-panel .ai-controls svg{fill:currentColor;width:20px;height:20px}
+@media(prefers-reduced-motion:no-preference){
+ .ai-cover img{animation:cover-in .18s ease-out}
+ @keyframes cover-in{from{opacity:0}}
+}

@@ -1,0 +1,174 @@
+#aeris-toggle{list-style-image:url("chrome://browser/content/panel.svg");margin-inline:2px!important}
+#aeris-toggle .toolbarbutton-icon{width:32px!important;height:32px!important;padding:7px!important;border-radius:12px!important;background:var(--aeris-glass)}
+#aeris-toggle .toolbarbutton-text,#nav-bar #sidebar-button{display:none!important}
+#aeris-shelf{
+  display:flex;flex-direction:column;flex:0 0 clamp(224px,20vw,288px);order:-100;
+  min-height:0;min-width:0;overflow:hidden;background:linear-gradient(155deg,#292a30,#1f2025 70%);color:#f6f7fb;
+  font:14px system-ui;user-select:none;box-shadow:inset -1px 0 #ffffff0f;
+}
+#aeris-shelf[hidden],:root:is([inDOMFullscreen],[inFullscreen],[customizing]) #aeris-shelf,#as-editor [hidden]{display:none!important}
+#aeris-shelf *{box-sizing:border-box}
+#aeris-shelf button,#as-editor button{appearance:none;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;color:inherit;border:0;border-radius:9px;font:inherit;min-width:0;margin:0;padding:0;outline-offset:-2px}
+#aeris-shelf button:hover,#aeris-shelf .as-row:hover{background:#ffffff12}
+.as-scroll{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff35 transparent;flex:1;padding:0 10px 12px}
+.as-head,.as-section,.as-row{display:flex;align-items:center;gap:4px}
+.as-head{padding:10px 12px 10px 15px;gap:9px}
+.as-head img{width:24px;height:24px}
+.as-head strong{font-size:13px;font-weight:650;letter-spacing:2.1px}
+.as-head strong,.as-section strong{margin-inline-end:auto}
+#aeris-shelf :is(.as-head,.as-section) button{width:28px;height:28px;font-size:21px;color:#c5cad6}
+.as-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:3px 0 15px}
+.as-tile{position:relative;min-width:0}
+#aeris-shelf .as-tile .as-main,#aeris-shelf .as-add{background:#ffffff12;border-radius:14px;width:100%;aspect-ratio:1.04;box-shadow:inset 0 1px #ffffff0b}
+#aeris-shelf .as-add{font-size:24px;color:#b9bbc6;background:#ffffff06;border:1px dashed #ffffff30}
+#aeris-shelf .as-tile .as-main:hover,#aeris-shelf .as-add:hover{background:#ffffff24}
+.as-icon{flex:none;display:grid;place-items:center;width:20px;height:20px;overflow:hidden;font-weight:600;color:#b8d3ff;border-radius:5px}
+.as-icon svg,.as-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.as-tile .as-icon{width:30px;height:30px;border-radius:8px;font-size:19px}
+.as-section{color:#d5d6e1;margin:8px 0 5px;padding:0 1px 7px 8px;border-bottom:1px solid #ffffff14}
+.as-head,.as-section,.as-subtitle{-moz-window-dragging:drag}
+.as-head button,.as-section button{-moz-window-dragging:no-drag}
+.as-folder,.as-folder-add::after{content:"";display:block;flex:none;width:21px;height:21px;background:center/contain no-repeat url("folder.svg")}
+.as-folder-add{position:relative}
+.as-folder-add::before{content:"+";position:absolute;right:1px;bottom:2px;background:#1669db;color:white;border:1px solid #fff;border-radius:50%;font:600 11px/11px system-ui;width:11px;height:11px;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+  .as-folder{transition:transform .18s ease}
+  .as-main:is(:hover,[aria-expanded=true]) .as-folder{transform:translateY(-1px) rotate(-5deg)}
+}
+.as-arrow{
+  display:block;flex:none;width:15px;height:15px;margin-inline:-2px -3px;
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  transform-origin:center;transform:rotate(0deg);
+}
+.as-main[aria-expanded="true"] .as-arrow{transform:rotate(90deg)}
+.as-main:is(:hover,:focus-visible) .as-arrow{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.as-arrow{transition:color .15s ease}}
+.as-row{min-height:37px;gap:0;border-radius:10px;margin-bottom:2px}
+#aeris-shelf .as-main{justify-content:flex-start;gap:10px;flex:1;padding:8px 4px 8px 10px;min-height:36px}
+#aeris-shelf .as-tile .as-main{justify-content:center;padding:0}
+.as-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#aeris-shelf .as-row .as-main:hover{background:none}
+#aeris-shelf .as-mini{opacity:0;width:25px;height:26px;margin-right:3px;font-size:17px}
+#aeris-shelf .as-tile .as-mini{position:absolute;right:0;top:2px;width:20px;height:16px;background:#191c25ee;font-size:12px}
+#aeris-shelf :is(.as-tile,.as-row):is(:hover,:focus-within) .as-mini{opacity:1}
+.as-subtitle{margin:12px 0 5px;padding:12px 9px 5px;border-top:1px solid #ffffff14;font-size:12px;color:#aaaebb;font-weight:600}
+.as-active{background:#ffffff24}
+.as-over{outline:2px solid #8bc7ff;outline-offset:-2px}
+#aeris-shelf :is(.as-new,.as-empty){justify-content:start;padding:9px 10px;gap:9px;color:#c1c5d0;text-align:left;width:100%}
+#aeris-shelf .as-new{margin:8px 10px 12px;width:auto;border:1px solid #ffffff1a;background:#ffffff0b}
+#as-editor{background:light-dark(#f3f6fe,#262837);color:light-dark(#1d2337,#f3f4ff);border:1px solid #ffffff27;padding:22px;border-radius:22px;width:min(380px,85vw);box-shadow:0 16px 70px #11234050;font:14px system-ui}
+#as-editor::backdrop{background:#11234755}
+#as-editor h2{margin:0 0 15px;font-size:20px}
+#as-editor :is(input,select){display:block;width:100%;box-sizing:border-box;user-select:text;background:light-dark(white,#161922);color:inherit;border:1px solid #8997ae55;border-radius:10px;margin:6px 0 14px;padding:10px;font:14px system-ui}
+#as-editor form>div{display:flex;justify-content:end;gap:8px}
+#as-editor button{border-radius:16px;padding:9px 13px;background:#7385c624}
+#as-editor #as-submit{color:white;background:#126ee8}
+#as-editor #as-delete,#as-error{color:light-dark(#ae1239,#ff94ac);margin-right:auto}
+
+/* Quiet surfaces and visible drop targets */
+#aeris-shelf{position:relative;background:light-dark(#eef0f6,#202127);color:light-dark(#212634,#f1f3f9);font-size:13px;--soft:light-dark(#2330530d,#ffffff0e);--ink:light-dark(#505c70,#bdc3cf);--accent:light-dark(#1464cb,#8fbfff)}
+.as-head{padding:12px 14px 10px 15px}
+.as-head img{width:20px;height:20px}
+.as-head strong{font-size:11px;letter-spacing:1.9px}
+.as-grid{gap:7px;margin:6px 2px 18px}
+#aeris-shelf .as-tile .as-main,#aeris-shelf .as-add{background:var(--soft);border:0;box-shadow:none;aspect-ratio:1.11;border-radius:13px}
+.as-tile .as-icon{width:26px;height:26px}
+.as-section,.as-subtitle{font-weight:550;font-size:12px;margin:8px 0 4px;padding:4px 2px 2px 9px;border:0}
+.as-subtitle{margin-top:16px;margin-bottom:8px}
+.as-section strong{font-weight:550}
+#aeris-shelf :is(.as-head,.as-section) button,.as-section,.as-subtitle,#aeris-shelf :is(.as-empty,.as-add,.as-new),.as-arrow,.as-folder-add::after{color:var(--ink)}
+#aeris-shelf .as-new{border:none;background:var(--soft)}
+.as-folder{color:var(--accent)}
+.as-row{min-height:34px;margin-bottom:1px}
+.as-active{background:light-dark(#fff,#ffffff15);box-shadow:0 1px 3px #1623420a}
+.as-active .as-label{font-weight:550}
+#aeris-shelf .as-row:not(.as-active):hover,#aeris-shelf button:hover{background:var(--soft)}
+#aeris-shelf :is(.as-row,.as-tile) .as-main{cursor:grab}
+#aeris-shelf :is(.as-row,.as-tile) .as-main *{pointer-events:none}
+#aeris-shelf .as-mini{color:var(--ink)}
+#aeris-shelf .as-tile .as-mini{color:white}
+.as-ghost{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;color:white;background:#323746ef;max-width:176px;padding:9px 13px;border-radius:11px;box-shadow:0 6px 20px #0003;font:13px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-ghost[hidden]{display:none}
+.as-dragging .as-origin{opacity:.42}
+.as-dragging .as-mini{visibility:hidden}
+.as-dragging .as-grid{box-shadow:0 0 0 2px #6099f646;border-radius:14px}
+.as-over{position:relative;outline:none}
+.as-over:not(.as-before,.as-after){background:#558aff30!important;box-shadow:inset 0 0 0 1.5px var(--accent)!important;border-radius:10px}
+.as-over:is(.as-before,.as-after)::after{content:"";position:absolute;pointer-events:none;border-radius:5px;background:var(--accent);inset:-1px 4px auto;height:2px}
+.as-over.as-after::after{top:auto;bottom:-1px}
+.as-tile.as-over.as-before::after,.as-tile.as-over.as-after::after{inset:2px auto 2px -5px;height:auto;width:3px}
+.as-tile.as-over.as-after::after{left:auto;right:-5px}
+.as-hint{position:absolute;inset:auto 10px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;background:#255fc7;color:white;padding:11px 14px;border-radius:11px;opacity:0;transform:translateY(6px)}
+.as-hint.as-notice{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+  #aeris-shelf :is(button,.as-row,.as-tile,.as-icon,.as-hint,.as-grid){transition:background-color .16s,opacity .16s,box-shadow .16s,transform .2s cubic-bezier(.2,.8,.25,1)}
+  #aeris-shelf:not(.as-dragging) .as-tile:hover .as-icon{transform:translateY(-2px)}
+  #aeris-shelf button:active{transform:scale(.97)}
+  #as-editor[open],#aeris-proxy-dialog[open]{animation:aeris-enter .19s cubic-bezier(.15,.75,.22,1)}
+  @keyframes aeris-enter{from{opacity:0;transform:translateY(7px) scale(.98)}}
+}
+#aeris-shelf{--as-width:min(86vw,clamp(224px,20vw,288px));flex-basis:var(--as-width);box-shadow:inset -1px 0 #ffffff12,6px 0 22px #0002}
+#aeris-shelf[data-overlay]{margin-inline-end:calc(-1 * var(--as-width));z-index:3}
+.as-tools{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 9px;border-top:1px solid var(--soft);--toolbarbutton-icon-fill:currentColor;--toolbarbutton-hover-background:var(--soft)}
+.as-tools toolbarbutton{display:flex;align-items:center;justify-content:center;min-height:34px;min-width:36px;border-radius:12px;cursor:pointer;color:inherit;fill:currentColor;-moz-context-properties:fill,fill-opacity}
+.as-tools toolbarbutton:is(:hover,[open]){background:var(--soft)!important}
+.as-tools .toolbarbutton-text,.as-tools .toolbarbutton-menu-dropmarker{display:none!important}
+.as-tools #PanelUI-menu-button{list-style-image:url("chrome://browser/skin/menu.svg")}
+.as-tools #PanelUI-menu-button .toolbarbutton-icon{width:18px;height:18px}
+.as-tools #fxa-avatar-image{width:20px;height:20px}
+.as-tools #PanelUI-button{display:flex;margin:0;padding:0}
+#aeris-shelf #as-search{
+  order:1;gap:7px;min-height:32px;padding:0 12px;border-radius:16px;
+  color:inherit;background:var(--soft);font-size:12px;font-weight:500;
+}
+#as-search::before{content:"";width:15px;height:15px;background:currentColor;mask:url("search.svg") center/contain no-repeat}
+#as-search::after{content:"";width:5px;height:5px;border-right:1.4px solid;border-bottom:1.4px solid;transform:translateY(-1px) rotate(45deg);opacity:.75}
+#aeris-shelf #as-search:is(:hover,[aria-expanded=true]){background:light-dark(#1d33481a,#ffffff21)}
+#as-search[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.as-tools #PanelUI-button{order:2}
+.as-hint{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#1a2539fa;border:1px solid #ffffff20;box-shadow:0 6px 18px #0003;font-size:12px;bottom:52px}
+.as-hint.as-notice{pointer-events:auto}
+#aeris-shelf .as-undo{color:#92cdff;padding:6px;font-weight:600;flex:none}
+.as-row .as-icon{width:16px;height:16px;border-radius:3px}
+.as-tile .as-icon{width:28px;height:28px}
+#aeris-shelf .as-tile .as-peek{left:1px;right:auto}
+#aeris-shelf .as-peek{order:1;font-size:15px}
+/* Keep both controls outside Gecko's grid of page and developer tools. */
+:root:not([inDOMFullscreen]) .browserContainer[aeris-peek]{
+  --px:max(clamp(12px,6%,100px),calc(50% - 510px));
+  --py:clamp(12px,6vh,72px);
+  --ph:44px;
+  position:relative;isolation:isolate;box-sizing:border-box;
+  padding:calc(var(--py) + var(--ph)) var(--px) var(--py);
+  background:#171922!important;
+}
+.ap-shade,.ap-bar{position:absolute;display:flex}
+.ap-shade{inset:0;overflow:hidden;background:linear-gradient(135deg,#39435a,#191b25)}
+.ap-shade canvas{width:100%;height:100%;opacity:.57;pointer-events:none}
+.ap-bar{
+  top:var(--py);left:var(--px);right:var(--px);height:var(--ph);
+  align-items:center;gap:8px;padding:0 10px 0 17px;color:#fafaff;
+  border-radius:18px 18px 0 0;background:linear-gradient(112deg,#363944,#25272d);
+  box-shadow:inset 0 1px #ffffff30;font:13px system-ui;z-index:1;
+}
+.ap-bar strong{margin-inline-end:auto;font-weight:550;letter-spacing:.03em;white-space:nowrap}
+.ap-bar button{appearance:none;cursor:pointer;border:none;border-radius:20px;background:#ffffff13;color:inherit;padding:5px 12px;font:inherit}
+.ap-bar button:last-child{font:19px/18px system-ui;padding:5px 9px}
+.ap-bar button:hover{background:#ffffff29}
+:root:not([inDOMFullscreen]) .browserContainer[aeris-peek] > .browserStack{
+  position:relative;z-index:1;border-radius:0 0 18px 18px;overflow:clip;
+  box-shadow:0 24px 60px #0007;
+}
+:root[inDOMFullscreen] :is(.ap-bar,.ap-shade){display:none}
+@media(prefers-reduced-motion:no-preference){
+  [aeris-peek] > :is(.ap-bar,.browserStack){animation:ap-enter .26s cubic-bezier(.2,.8,.25,1)}
+  [aeris-peek] > .ap-shade{animation:ap-dim .22s ease-out}
+  [aeris-peek="closing"] > :is(.ap-bar,.browserStack,.ap-shade){
+    animation-name:ap-out;animation-direction:reverse;animation-duration:.17s;animation-fill-mode:both;animation-timing-function:ease-out;
+  }
+  [aeris-peek="closing"] > .ap-shade{animation-name:ap-fade}
+  @keyframes ap-fade{from{opacity:0}}
+  @keyframes ap-out{from{opacity:0;transform:translateY(10px)}}
+  @keyframes ap-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes ap-dim{from{opacity:0}to{opacity:1}}
+}

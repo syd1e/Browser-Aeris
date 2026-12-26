@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Начальная страница</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome:; style-src 'unsafe-inline' chrome:; img-src data: chrome:">
+<link rel="icon" href="chrome://branding/content/icon32.png">
+<link rel="stylesheet" href="chrome://browser/content/start.css">
+</head><body>
+<div class="wall" aria-hidden="true"></div>
+<main>
+<header hidden><div id="date"></div><time></time></header>
+<form hidden id="search" class="glass" role="search">
+<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="text" autocomplete="off" spellcheck="false" aria-label="Поиск в DuckDuckGo или адрес сайта" placeholder="Поиск в DuckDuckGo или адрес сайта" required>
+<button title="Перейти"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<section id="links" aria-label="Избранное"></section>
+<section id="later" hidden><div class="row"><h2>Список для чтения</h2><button class="glass" id="save">＋ Добавить</button></div><div id="read"></div></section>
+</main>
+<footer><button id="edit" class="glass" popovertarget="settings">Изменить</button>
+</footer>
+<div id="settings" popover>
+<h2>Оформление</h2>
+<div id="themes"><button data-bg="glass">Стекло</button><button data-bg="sky">Волна</button><button data-bg="night">Ночь</button><button data-bg="dawn">Закат</button><button data-bg="plain">Графит</button></div>
+<label id="glass-control">AERIS Glass
+<input type="range" min="0" max="35" step="1" value="20" id="glass-level" aria-label="Прозрачность стекла"/>
+<output for="glass-level" id="glass-value"></output></label>
+<label>Часы<input type="checkbox" name="clock"></label>
+<label>Поиск<input type="checkbox" name="search"></label>
+<label>Список для чтения<input type="checkbox" name="reading"></label>
+<button id="addLink">Добавить сайт</button><button id="manage">Править ссылки</button>
+<button id="addRead">Добавить в список для чтения</button>
+</div>
+<dialog><form id="editor"><h2>Ссылка</h2><label>Название<input name="label" required maxlength="70"></label><label>Адрес<input name="url" required placeholder="https://" maxlength="2048"></label><div class="row"><button type="button" id="remove">Удалить</button><button type="button" id="cancel">Отмена</button><button type="submit">Сохранить</button></div></form></dialog>
+<script src="chrome://browser/content/marks.js"></script><script src="chrome://browser/content/start.js"></script></body></html>
